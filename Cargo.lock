@@ -1870,7 +1870,7 @@ dependencies = [
 
 [[package]]
 name = "tiktools-tiktok"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "base64",
  "fastrand",

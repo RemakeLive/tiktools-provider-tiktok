@@ -82,9 +82,8 @@ pub struct GiftInfo {
 
 #[derive(Debug, Clone)]
 pub struct NativeTikTokConfig {
-    /// Explicit bundle override. The signer bundle is intentionally loaded
-    /// at runtime so a TikTok deployment can be updated without recompiling
-    /// the desktop host.
+    /// Alternative source for the exact bytes pinned by the embedded Signer.
+    /// Rotating those bytes requires rebuilding the provider.
     pub bundle_path: Option<PathBuf>,
     /// Cache location used when the bundle is downloaded from `bundle_url`.
     pub bundle_cache_path: Option<PathBuf>,

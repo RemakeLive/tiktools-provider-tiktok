@@ -13,7 +13,7 @@ pub(in super::super) const MAX_BUNDLE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_VM_BYTECODE_BYTES: usize = 16 * 1024 * 1024;
 /// Digest measured from the immutable upstream `webmssdk/1.0.0.388/webmssdk.js` artifact.
 pub(in super::super) const WEBMSSDK_1_0_0_388_SHA256: &str =
-    "dee22566273d398e074df6db40f39cfd827f6b8efd6fc382de03c44c501299ac";
+    ttl_sign_embedded::PINNED_BUNDLE_SHA256;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in super::super) struct BundleIdentity {
@@ -168,6 +168,10 @@ mod tests {
             let validation = validate_bundle(&bundle, pin.as_deref());
             if mode == "match" {
                 validation.unwrap();
+                // An operator pin cannot authorize bytes the embedded runtime would reject.
+                let error =
+                    crate::client::bundle::validate_source(&bundle, &config, true).unwrap_err();
+                assert!(error.to_string().contains("compiled Signer pin"));
             } else {
                 assert!(matches!(
                     validation,
