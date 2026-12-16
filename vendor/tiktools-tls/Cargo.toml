@@ -1,0 +1,38 @@
+[package]
+name = "tiktools-tls"
+version = "4.7.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.100"
+description = "Installs the single process-wide rustls crypto provider for TikTools binaries"
+
+[features]
+aws-lc-rs = ["rustls/aws-lc-rs"]
+ring = ["rustls/ring"]
+
+[dependencies.rustls]
+version = "0.23.46"
+default-features = false
+features = ["std", "tls12"]
+
+[dev-dependencies.rcgen]
+version = "=0.14.12"
+default-features = false
+features = ["ring"]
+
+[dev-dependencies.reqwest]
+version = "0.13.5"
+default-features = false
+features = ["json", "query", "rustls-no-provider"]
+
+[dev-dependencies.tokio]
+version = "1.54.1"
+features = ["rt-multi-thread", "sync", "macros", "time", "net", "io-util", "io-std", "fs"]
+
+[[test]]
+name = "crypto-provider"
+path = "../../tests/rust/tiktools-tls/crypto-provider.rs"
+
+[[test]]
+name = "verified-https"
+path = "../../tests/rust/tiktools-tls/verified-https.rs"

@@ -1,0 +1,190 @@
+[package]
+name = "tiktools-tiktok"
+description = "Desktop-independent TikTok client boundary"
+
+[package.version]
+workspace = true
+
+[package.edition]
+workspace = true
+
+[package.license]
+workspace = true
+
+[package.rust-version]
+workspace = true
+
+[[bin]]
+name = "tiktools-provider-tiktok"
+path = "src/main.rs"
+
+[dependencies]
+httpdate = "1"
+
+[dependencies.tiktools-provider-sdk]
+path = "vendor/tiktools-provider-sdk"
+
+[dependencies.tiktools-tls]
+path = "vendor/tiktools-tls"
+features = ["aws-lc-rs"]
+
+[dependencies.tiktools-plugin-sdk]
+workspace = true
+features = ["http-client-no-provider"]
+
+[dependencies.tiktools-plugin-api]
+workspace = true
+
+[dependencies.serde]
+workspace = true
+
+[dependencies.serde_json]
+workspace = true
+
+[dependencies.thiserror]
+workspace = true
+
+[dependencies.tracing]
+workspace = true
+
+[dependencies.fastrand]
+workspace = true
+
+[dependencies.tokio]
+workspace = true
+
+[dependencies.tokio-util]
+workspace = true
+
+[dependencies.reqwest]
+workspace = true
+
+[dependencies.rustls]
+workspace = true
+
+[dependencies.ttl-sign-core]
+workspace = true
+
+[dependencies.ttl-live-discovery]
+workspace = true
+
+[dependencies.ttl-live-events]
+workspace = true
+
+[dependencies.ttl-live-ws]
+workspace = true
+
+[dependencies.ttl-sign-headless]
+workspace = true
+
+[dependencies.ttl-sign-embedded]
+workspace = true
+
+[dependencies.base64]
+workspace = true
+
+[dependencies.flate2]
+workspace = true
+
+[dependencies.regex]
+workspace = true
+
+[dependencies.sha2]
+workspace = true
+
+[target."cfg(target_os = \"android\")".dependencies.rquickjs]
+version = "0.14.0"
+default-features = false
+features = ["bindgen"]
+
+[dev-dependencies]
+prost = "0.14.6"
+
+[dev-dependencies.reqwest]
+workspace = true
+features = ["rustls"]
+
+[dev-dependencies.tokio]
+workspace = true
+features = ["test-util"]
+
+[dev-dependencies.ttl-live-proto]
+workspace = true
+
+[workspace]
+resolver = "2"
+exclude = ["vendor/tiktools-live", "vendor/tiktools-provider-api", "vendor/tiktools-provider-sdk", "vendor/tiktools-tls"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.100"
+
+[workspace.dependencies]
+thiserror = "2.0.21"
+tracing = "0.1.44"
+fastrand = "2.5.0"
+tokio-util = "0.7.20"
+regex = "1.13"
+sha2 = "0.11.1"
+flate2 = "1.1.11"
+base64 = "0.23.1"
+
+[workspace.dependencies.tiktools-plugin-api]
+git = "https://github.com/RemakeLive/tiktools-plugin-sdk.git"
+rev = "88363b3eaad85ac45036e93b1074e9748df134b7"
+
+[workspace.dependencies.tiktools-plugin-sdk]
+git = "https://github.com/RemakeLive/tiktools-plugin-sdk.git"
+rev = "88363b3eaad85ac45036e93b1074e9748df134b7"
+
+[workspace.dependencies.serde]
+version = "1.0.229"
+features = ["derive"]
+
+[workspace.dependencies.serde_json]
+version = "1.0.154"
+features = ["float_roundtrip"]
+
+[workspace.dependencies.tokio]
+version = "1.54.1"
+features = ["rt-multi-thread", "sync", "macros", "time", "net", "io-util", "io-std", "fs"]
+
+[workspace.dependencies.reqwest]
+version = "0.13.5"
+default-features = false
+features = ["json", "query", "rustls-no-provider"]
+
+[workspace.dependencies.rustls]
+version = "0.23.46"
+default-features = false
+features = ["std", "tls12"]
+
+[workspace.dependencies.ttl-sign-core]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+
+[workspace.dependencies.ttl-live-discovery]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+
+[workspace.dependencies.ttl-live-events]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+
+[workspace.dependencies.ttl-live-proto]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+
+[workspace.dependencies.ttl-live-ws]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+
+[workspace.dependencies.ttl-sign-headless]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+
+[workspace.dependencies.ttl-sign-embedded]
+git = "https://github.com/RemakeLive/tiktok-signer"
+rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
