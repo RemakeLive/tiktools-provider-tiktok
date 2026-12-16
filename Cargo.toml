@@ -116,7 +116,7 @@ resolver = "2"
 exclude = ["vendor/tiktools-live", "vendor/tiktools-provider-api", "vendor/tiktools-provider-sdk", "vendor/tiktools-tls"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 license = "MIT"
 rust-version = "1.100"
@@ -163,28 +163,28 @@ features = ["std", "tls12"]
 
 [workspace.dependencies.ttl-sign-core]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 
 [workspace.dependencies.ttl-live-discovery]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 
 [workspace.dependencies.ttl-live-events]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 
 [workspace.dependencies.ttl-live-proto]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 
 [workspace.dependencies.ttl-live-ws]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 
 [workspace.dependencies.ttl-sign-headless]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 
 [workspace.dependencies.ttl-sign-embedded]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "fb16fee9840b218d72609cf7563548fbdbb01c2c"
+rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"

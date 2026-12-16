@@ -1870,7 +1870,7 @@ dependencies = [
 
 [[package]]
 name = "tiktools-tiktok"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64",
  "fastrand",
@@ -2109,11 +2109,13 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 [[package]]
 name = "ttl-live-discovery"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
+ "httpdate",
  "reqwest",
  "serde_json",
  "thiserror",
+ "tokio",
  "tracing",
  "ttl-sign-core",
 ]
@@ -2121,7 +2123,7 @@ dependencies = [
 [[package]]
 name = "ttl-live-events"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
  "base64",
  "prost",
@@ -2136,7 +2138,7 @@ dependencies = [
 [[package]]
 name = "ttl-live-proto"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
  "prost",
  "prost-build",
@@ -2147,7 +2149,7 @@ dependencies = [
 [[package]]
 name = "ttl-live-ws"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
  "flate2",
  "futures-util",
@@ -2161,7 +2163,7 @@ dependencies = [
 [[package]]
 name = "ttl-sign-core"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
  "rand",
  "serde",
@@ -2172,22 +2174,22 @@ dependencies = [
 [[package]]
 name = "ttl-sign-embedded"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
  "rand",
  "rquickjs",
+ "sha2",
  "thiserror",
  "tokio",
  "ttl-live-discovery",
+ "ttl-sign-core",
 ]
 
 [[package]]
 name = "ttl-sign-headless"
 version = "0.1.0"
-source = "git+https://github.com/RemakeLive/tiktok-signer?rev=fb16fee9840b218d72609cf7563548fbdbb01c2c#fb16fee9840b218d72609cf7563548fbdbb01c2c"
+source = "git+https://github.com/RemakeLive/tiktok-signer?rev=e8e8d9dd4643a09b3b8760d63954f4a85c13105d#e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
 dependencies = [
- "reqwest",
- "tracing",
  "ttl-live-discovery",
  "ttl-sign-core",
 ]

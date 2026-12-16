@@ -169,3 +169,6 @@ pub struct NativeTikTokClient {
 
 #[cfg(test)]
 mod verified_room_tests;
+
+mod adapter;
+pub use adapter::run;
