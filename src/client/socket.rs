@@ -139,6 +139,9 @@ pub(in super::super) async fn build_backend(
     preset: &ttl_sign_core::Preset,
     session: &SessionIdentity,
 ) -> Result<Arc<dyn ttl_sign_core::SignerBackend>, TikTokError> {
+    if !session.cookies().has_required_for_ws() {
+        return Err(TikTokError::EmptySession);
+    }
     let profile = ttl_sign_embedded::Profile {
         user_agent: Some(preset.user_agent()),
         cookie: Some(session.cookie_string()),
