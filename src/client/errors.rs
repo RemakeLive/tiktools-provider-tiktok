@@ -28,6 +28,7 @@ impl TikTokError {
     pub(in super::super) fn from_socket(error: ttl_live_ws::WsError) -> Self {
         use ttl_live_ws::WsError;
         match &error {
+            WsError::EmptyCookies => Self::EmptySession,
             WsError::HttpStatus(429) => Self::RateLimited { retry_after: None },
             WsError::HttpStatus(401 | 403) => Self::SessionExpired,
             WsError::Transport(_) | WsError::Closed(_) | WsError::HttpStatus(500..=599) => {
@@ -58,6 +59,14 @@ pub(in super::super) fn session_failure(error: TikTokError) -> discovery::Discov
 mod tests {
     use super::TikTokError;
     use ttl_live_discovery::DiscoveryError;
+
+    #[test]
+    fn missing_socket_identity_is_a_session_failure() {
+        assert!(matches!(
+            TikTokError::from_socket(ttl_live_ws::WsError::EmptyCookies),
+            TikTokError::EmptySession
+        ));
+    }
 
     #[test]
     fn discovery_refusals_have_stable_session_classifications() {
