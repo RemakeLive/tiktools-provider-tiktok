@@ -132,7 +132,10 @@ fn rooms(
 
 #[tokio::main(flavor = "current_thread")]
 pub async fn run() -> io::Result<()> {
-    let (mut session, request) = Session::accept(ID).await?;
+    tiktools_provider_sdk::serve(ID, handle).await
+}
+
+async fn handle(mut session: Session, request: Request) -> io::Result<()> {
     let mut client = NativeTikTokClient::default();
     if let Some(data) = std::env::var_os("TIKTOOLS_PROVIDER_DATA") {
         client.share_cooldown(std::path::PathBuf::from(data));
