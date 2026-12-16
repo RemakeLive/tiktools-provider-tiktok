@@ -31,9 +31,10 @@ impl TikTokError {
             WsError::EmptyCookies => Self::EmptySession,
             WsError::HttpStatus(429) => Self::RateLimited { retry_after: None },
             WsError::HttpStatus(401 | 403) => Self::SessionExpired,
-            WsError::Transport(_) | WsError::Closed(_) | WsError::HttpStatus(500..=599) => {
-                Self::RetryableTransport(error.to_string())
-            }
+            WsError::HandshakeClosed
+            | WsError::Transport(_)
+            | WsError::Closed(_)
+            | WsError::HttpStatus(500..=599) => Self::RetryableTransport(error.to_string()),
             _ => Self::Transport(error.to_string()),
         }
     }
@@ -59,6 +60,19 @@ pub(in super::super) fn session_failure(error: TikTokError) -> discovery::Discov
 mod tests {
     use super::TikTokError;
     use ttl_live_discovery::DiscoveryError;
+
+    #[test]
+    fn retries_interrupted_handshakes_but_respects_policy_closures() {
+        use ttl_live_ws::WsError;
+        assert!(matches!(
+            TikTokError::from_socket(WsError::HandshakeClosed),
+            TikTokError::RetryableTransport(_)
+        ));
+        assert!(matches!(
+            TikTokError::from_socket(WsError::PolicyClosed),
+            TikTokError::Transport(_)
+        ));
+    }
 
     #[test]
     fn missing_socket_identity_is_a_session_failure() {

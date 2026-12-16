@@ -98,13 +98,18 @@ pub(super) fn expected_bundle_hash(
         .then(|| WEBMSSDK_1_0_0_388_SHA256.to_owned())
 }
 
-fn validate_source(
+pub(super) fn validate_source(
     bytes: &[u8],
     config: &NativeTikTokConfig,
     pin_official: bool,
 ) -> Result<(), TikTokError> {
     let identity = validate_bundle(bytes, expected_bundle_hash(config, pin_official).as_deref())
         .map_err(|error| TikTokError::Bundle(error.to_string()))?;
+    if identity.sha256 != ttl_sign_embedded::PINNED_BUNDLE_SHA256 {
+        return Err(TikTokError::Bundle(
+            "bundle differs from the compiled Signer pin".to_owned(),
+        ));
+    }
     tracing::debug!(
         sha256 = %identity.sha256,
         bytes = identity.bytes,
