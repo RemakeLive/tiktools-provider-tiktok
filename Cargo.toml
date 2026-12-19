@@ -23,7 +23,7 @@ httpdate = "1"
 
 [dependencies.tiktools-provider-sdk]
 git = "https://github.com/RemakeLive/tiktools-provider-sdk"
-rev = "46920b55dc7b0123b863949d4deb5f751b3f126f"
+rev = "288e4158932da51e2a7095311a6b4e5df7b912b2"
 
 [dependencies.tiktools-tls]
 path = "vendor/tiktools-tls"
@@ -117,7 +117,7 @@ resolver = "2"
 exclude = ["vendor/tiktools-tls"]
 
 [workspace.package]
-version = "1.0.5"
+version = "1.0.6"
 edition = "2021"
 license = "MIT"
 rust-version = "1.100"
