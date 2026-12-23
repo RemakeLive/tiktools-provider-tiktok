@@ -23,7 +23,7 @@ httpdate = "1"
 
 [dependencies.tiktools-provider-sdk]
 git = "https://github.com/RemakeLive/tiktools-provider-sdk"
-rev = "288e4158932da51e2a7095311a6b4e5df7b912b2"
+rev = "8354e07e3cda414eb6bd8e132d23af0c0d2f1bf7"
 
 [dependencies.tiktools-tls]
 path = "vendor/tiktools-tls"
