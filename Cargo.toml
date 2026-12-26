@@ -25,10 +25,6 @@ httpdate = "1"
 git = "https://github.com/RemakeLive/tiktools-provider-sdk"
 rev = "8354e07e3cda414eb6bd8e132d23af0c0d2f1bf7"
 
-[dependencies.tiktools-tls]
-path = "vendor/tiktools-tls"
-features = ["aws-lc-rs"]
-
 [dependencies.tiktools-plugin-sdk]
 workspace = true
 features = ["http-client-no-provider"]
@@ -61,6 +57,7 @@ workspace = true
 workspace = true
 
 [dependencies.rustls]
+features = ["aws-lc-rs"]
 workspace = true
 
 [dependencies.ttl-sign-core]
@@ -114,7 +111,6 @@ workspace = true
 
 [workspace]
 resolver = "2"
-exclude = ["vendor/tiktools-tls"]
 
 [workspace.package]
 version = "1.0.6"

@@ -21,7 +21,10 @@ impl Default for NativeTikTokConfig {
 }
 
 pub(in super::super) fn ensure_tls_provider() {
-    tiktools_tls::ensure_default_crypto_provider();
+    if rustls::crypto::CryptoProvider::get_default().is_none() {
+        // Concurrent clients may race to install the same process-wide provider.
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+    }
 }
 
 pub(in super::super) fn default_preset() -> ttl_sign_core::Preset {
@@ -36,4 +39,13 @@ pub(in super::super) fn default_preset() -> ttl_sign_core::Preset {
         ttl_sign_core::LocationPreset::us_east(),
         ttl_sign_core::ScreenPreset::FHD,
     )
+}
+
+#[test]
+fn repeated_client_setup_preserves_the_installed_provider() {
+    ensure_tls_provider();
+    let installed = rustls::crypto::CryptoProvider::get_default().expect("TLS provider");
+    ensure_tls_provider();
+    let current = rustls::crypto::CryptoProvider::get_default().expect("TLS provider");
+    assert!(std::sync::Arc::ptr_eq(installed, current));
 }

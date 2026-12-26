@@ -1891,7 +1891,6 @@ dependencies = [
  "tiktools-plugin-api",
  "tiktools-plugin-sdk",
  "tiktools-provider-sdk",
- "tiktools-tls",
  "tokio",
  "tokio-util",
  "tracing",
@@ -1902,13 +1901,6 @@ dependencies = [
  "ttl-sign-core",
  "ttl-sign-embedded",
  "ttl-sign-headless",
-]
-
-[[package]]
-name = "tiktools-tls"
-version = "4.7.0"
-dependencies = [
- "rustls",
 ]
 
 [[package]]
