@@ -168,7 +168,7 @@ async fn handle(mut session: Session, request: Request) -> io::Result<()> {
         connect @ (Request::Connect { .. } | Request::Pick { .. }) => {
             stream(session, &client, connect).await
         }
-        Request::Subscribe { .. } => {
+        Request::Subscribe { .. } | Request::SubscribeV2 { .. } => {
             session
                 .send(Frame::Failure {
                     error: ProviderError::Task("use connect for TikTok LIVE".into()),
