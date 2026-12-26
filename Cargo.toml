@@ -91,7 +91,7 @@ workspace = true
 workspace = true
 
 [target."cfg(target_os = \"android\")".dependencies.rquickjs]
-version = "0.14.0"
+version = "0.15.0"
 default-features = false
 features = ["bindgen"]
 
@@ -160,28 +160,28 @@ features = ["std", "tls12"]
 
 [workspace.dependencies.ttl-sign-core]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
 
 [workspace.dependencies.ttl-live-discovery]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
 
 [workspace.dependencies.ttl-live-events]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
 
 [workspace.dependencies.ttl-live-proto]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
 
 [workspace.dependencies.ttl-live-ws]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
 
 [workspace.dependencies.ttl-sign-headless]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
 
 [workspace.dependencies.ttl-sign-embedded]
 git = "https://github.com/RemakeLive/tiktok-signer"
-rev = "e8e8d9dd4643a09b3b8760d63954f4a85c13105d"
+rev = "271ce9a4f5c8d2eda7c2899dc38f58c4a40b7d7e"
